@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python: введення, оператори, модулі — Тема 18</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Nunito:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#f4f7fb;--ink:#14213d;--mut:#51607a;--card:#fff;--ac:#2b59ff;--yl:#ffcf33;--cr:#e0405a;--gr:#0f9460;--line:#d5deec;--code:#0f1b33;--ci:#e8eefc;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1526;--ink:#e8eefc;--mut:#9fb0cf;--card:#16203a;--ac:#7b9bff;--cr:#ff7a8f;--gr:#3ed598;--line:#2a3856;--code:#080e1c}}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,Nunito,sans-serif;line-height:1.2;margin:0 0 .6em}
+h2{font-size:clamp(1.4rem,3.5vw,2rem)}h3{font-size:1.1rem}
+p{margin:.5em 0 1em}
+code,pre,input,select,button{font-family:'JetBrains Mono',monospace}
+code{background:color-mix(in srgb,var(--ac) 14%,transparent);padding:1px 6px;border-radius:5px;font-size:.88em}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 14px}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:800;font-size:.9rem;padding:6px 12px;border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--yl);color:#14213d;outline:none}
+section,header{max-width:980px;margin:0 auto;padding:56px 20px}
+section{border-top:2px dashed var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);font-weight:800}
+.lead{font-size:1.15rem;color:var(--mut)}
+.term{background:var(--code);color:var(--ci);border-radius:14px;padding:0 0 14px;box-shadow:8px 8px 0 var(--yl);overflow:hidden}
+.term .bar{background:#1d2c52;padding:8px 12px;display:flex;gap:6px}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:var(--cr)}.term .bar i:nth-child(2){background:var(--yl)}.term .bar i:nth-child(3){background:var(--gr)}
+.term pre{margin:0;padding:14px 16px;min-height:150px;white-space:pre-wrap;font-size:.85rem;line-height:1.7}
+.cur{display:inline-block;width:8px;height:1em;background:var(--yl);vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+pre.code{background:var(--code);color:var(--ci);padding:14px 16px;border-radius:12px;overflow-x:auto;font-size:.85rem;line-height:1.6;margin:.8em 0}
+.k{color:#ffcf33}.s{color:#7ee0a8}.c{color:#8a9bc0}.n{color:#ff8fa3}
+.lab{background:var(--card);border:2px solid var(--ac);border-radius:16px;padding:18px;margin:20px 0}
+.lab h3{margin-bottom:.4em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+input,select{font-size:.95rem;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--yl);outline-offset:1px}
+input[type=text]{width:150px}input.sm{width:84px}
+button{font-size:.9rem;font-weight:600;border:0;background:var(--ac);color:#fff;padding:9px 16px;border-radius:9px;cursor:pointer}
+button.alt{background:var(--yl);color:#14213d}
+button:hover{filter:brightness(1.1)}
+.out{background:var(--code);color:var(--ci);border-radius:10px;padding:10px 14px;font-size:.88rem;min-height:44px;white-space:pre-wrap;margin-top:8px}
+.out b{color:var(--yl)}.err{color:#ff8fa3}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:14px 0;display:block;overflow-x:auto}
+th,td{border:2px solid var(--line);padding:8px 12px;text-align:left}
+th{background:color-mix(in srgb,var(--ac) 18%,transparent)}
+td:first-child{font-family:'JetBrains Mono',monospace;font-weight:600}
+.tip{border-left:6px solid var(--yl);background:color-mix(in srgb,var(--yl) 20%,transparent);padding:10px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.pipe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.chip{background:var(--code);color:var(--ci);padding:6px 12px;border-radius:8px;font-size:.85rem;animation:pop .5s both}
+.arr{font-weight:800;color:var(--ac);animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.8)}}
+mark{background:var(--yl);color:#14213d;border-radius:4px;padding:0 3px}
+.dice{width:90px;height:90px;transition:transform .6s}
+.dice.roll{transform:rotate(360deg) scale(1.15)}
+.hist{display:flex;gap:6px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.prog{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.prog div{height:100%;width:0;background:var(--gr);transition:width .4s}
+.q{margin:22px 0}
+.q p{font-weight:800;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);margin:6px 0;font-family:Nunito,sans-serif;font-size:1rem;font-weight:600}
+.opt.ok{background:var(--gr);color:#fff;border-color:var(--gr)}
+.opt.bad{background:var(--cr);color:#fff;border-color:var(--cr)}
+.exp{font-size:.92rem;color:var(--mut);margin:4px 2px;display:none}
+.score{font-family:Unbounded;font-size:1.3rem;text-align:center;padding:24px;border:3px solid var(--yl);border-radius:16px;display:none}
+footer{text-align:center;color:var(--mut);padding:30px 20px 50px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+<a href="#input">Команда input</a><a href="#ops">Оператори</a><a href="#order">Порядок дій</a><a href="#funcs">abs і round</a><a href="#modules">Модулі</a><a href="#math">Math</a><a href="#random">Random</a><a href="#practice">Практика</a><a href="#quiz">Опитування</a>
+</nav>
+
+<header class="hero">
+<div>
+<h1>Основні команди Python. Робота зі змінними</h1>
+<p class="lead">Тема 18. Навчимо програму слухати користувача, рахувати за правилами математики та брати готові інструменти з модулів.</p>
+<p>Тут можна не лише читати, а й пробувати: у кожному розділі є живий приклад.</p>
+</div>
+<div class="term" aria-label="Анімований приклад роботи програми">
+<div class="bar"><i></i><i></i><i></i></div>
+<pre id="hero"></pre>
+</div>
+</header>
+
+<section id="input">
+<h2>Команда input — програма запитує</h2>
+<div class="two">
+<div>
+<p>Команда <code>print</code> виводить інформацію на екран. Команда <code>input()</code> працює навпаки: читає те, що користувач ввів із клавіатури, і повертає це як <b>рядок</b> (тип <code>str</code>).</p>
+<p>У дужках можна написати підказку. Після виклику програма чекає, поки користувач введе текст і натисне <code>Enter</code>.</p>
+</div>
+<svg viewBox="0 0 300 190" role="img" aria-label="Людина вводить текст з клавіатури, він потрапляє в змінну name">
+<rect x="10" y="20" width="130" height="90" rx="10" fill="#0f1b33"/><rect x="18" y="28" width="114" height="66" rx="5" fill="#1d2c52"/>
+<text x="26" y="52" fill="#7ee0a8" font-size="11" font-family="monospace">Ім'я: Inna</text><rect x="26" y="62" width="7" height="12" fill="#ffcf33"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+<rect x="30" y="118" width="100" height="22" rx="5" fill="#2b59ff"/>
+<g fill="#fff" opacity=".8"><rect x="36" y="124" width="12" height="10" rx="2"/><rect x="52" y="124" width="12" height="10" rx="2"/><rect x="68" y="124" width="12" height="10" rx="2"/><rect x="84" y="124" width="12" height="10" rx="2"/><rect x="100" y="124" width="22" height="10" rx="2"/></g>
+<path d="M145 60 H200" stroke="#ffcf33" stroke-width="4" stroke-dasharray="8 6" fill="none"><animate attributeName="stroke-dashoffset" values="28;0" dur="1s" repeatCount="indefinite"/></path>
+<path d="M200 50 l12 10 l-12 10z" fill="#ffcf33"/>
+<rect x="215" y="35" width="75" height="50" rx="8" fill="none" stroke="#e0405a" stroke-width="3"/>
+<text x="224" y="55" font-size="12" font-weight="bold" fill="#e0405a" font-family="monospace">name</text><text x="224" y="74" font-size="12" fill="#7a8bb0" font-family="monospace">'Inna'</text>
+<text x="150" y="170" text-anchor="middle" font-size="12" fill="#7a8bb0" font-family="Nunito">змінна — коробка з іменем</text>
+</svg>
+</div>
+<pre class="code"><span class="k">name</span> = input(<span class="s">'Введіть своє ім\'я: '</span>)
+print(<span class="s">'Привіт, '</span> + name + <span class="s">'!'</span>)</pre>
+
+<h3>Рядок чи число?</h3>
+<p>Функція <code>input()</code> завжди повертає рядок. Щоб працювати з даними як із числом, їх перетворюють: <code>int()</code> — ціле число, <code>float()</code> — дійсне. Десяткова частина відокремлюється <b>крапкою</b>, а не комою.</p>
+<div class="lab">
+<h3>Лабораторія: перетворення типів</h3>
+<div class="row"><input type="text" id="tv" value="4.5" aria-label="Введене значення"><select id="tt"><option>str</option><option>int</option><option selected>float</option></select><button id="tb">Виконати</button></div>
+<div class="out" id="to"></div>
+<p class="tip" style="margin-bottom:0">Спробуй <code>4,5</code> для float або <code>4.5</code> для int — і прочитай повідомлення про помилку.</p>
+</div>
+
+<h3>Кілька значень одразу</h3>
+<p>Два числа можна запитати двома командами <code>int(input())</code> у різних рядках, або одним рядком через <code>map</code>:</p>
+<pre class="code">a, b = map(int, input(<span class="s">'Введіть два числа через пробіл '</span>).split())</pre>
+<div class="lab">
+<h3>Як працює map: крок за кроком</h3>
+<div class="row"><input type="text" id="mv" value="5 7" aria-label="Два числа через пробіл"><button id="mb">Показати</button></div>
+<div class="pipe" id="mp"></div>
+</div>
+</section>
+
+<section id="ops">
+<h2>Арифметичні оператори</h2>
+<p>У програмуванні постійно потрібно виконувати математичні дії над змінними.</p>
+<table>
+<tr><th>Оператор</th><th>Приклад</th><th>Що робить</th></tr>
+<tr><td>+</td><td>7 + 4 = 11</td><td>додає числа або склеює рядки (конкатенація)</td></tr>
+<tr><td>-</td><td>7 - 4 = 3</td><td>віднімає</td></tr>
+<tr><td>*</td><td>7 * 4 = 28</td><td>множить числа або повторює рядок</td></tr>
+<tr><td>/</td><td>7 / 4 = 1.75</td><td>ділення</td></tr>
+<tr><td>//</td><td>7 // 4 = 1</td><td>ціла частина від ділення, дробову відкидаємо</td></tr>
+<tr><td>%</td><td>7 % 4 = 3</td><td>залишок від ділення</td></tr>
+<tr><td>**</td><td>2 ** 3 = 8</td><td>піднесення до степеня</td></tr>
+</table>
+<div class="lab">
+<h3>Калькулятор Python</h3>
+<div class="row"><input class="sm" id="ca" value="7"><select id="co"><option>+</option><option>-</option><option>*</option><option>/</option><option>//</option><option>%</option><option>**</option></select><input class="sm" id="cb" value="4"><button id="cg">=</button></div>
+<div class="out" id="cr"></div>
+</div>
+<div class="tip">Цікаво: <code>'ha' * 3</code> дасть <code>'hahaha'</code>, а <code>'Hi, ' + 'Inna'</code> — <code>'Hi, Inna'</code>.</div>
+
+<h3>Скорочений запис</h3>
+<p>Коли нове значення змінної обчислюється зі старого, запис можна скоротити. Пропуску між операцією і знаком <code>=</code> не ставимо.</p>
+<table><tr><th>Стандартний</th><th>Скорочений</th></tr>
+<tr><td>x = x + 3</td><td>x += 3</td></tr><tr><td>x = x - 3</td><td>x -= 3</td></tr><tr><td>x = x * 3</td><td>x *= 3</td></tr><tr><td>x = x / 3</td><td>x /= 3</td></tr><tr><td>x = x // 3</td><td>x //= 3</td></tr><tr><td>x = x % 3</td><td>x %= 3</td></tr><tr><td>x = x ** 3</td><td>x **= 3</td></tr></table>
+<div class="lab">
+<h3>Змінна x росте й змінюється</h3>
+<div class="row" id="sh"></div>
+<div class="out" id="so"></div>
+</div>
+</section>
+
+<section id="order">
+<h2>Правила обчислення виразів</h2>
+<svg viewBox="0 0 600 70" role="img" aria-label="Порядок: дужки, степінь, множення і ділення, додавання і віднімання" style="width:100%;max-width:600px">
+<g font-family="Nunito" font-weight="800" font-size="14" text-anchor="middle">
+<rect x="0" y="10" width="140" height="48" rx="10" fill="#2b59ff"/><text x="70" y="40" fill="#fff">1. дужки ( )</text>
+<rect x="150" y="10" width="140" height="48" rx="10" fill="#0f9460"/><text x="220" y="40" fill="#fff">2. степінь **</text>
+<rect x="300" y="10" width="150" height="48" rx="10" fill="#e0405a"/><text x="375" y="40" fill="#fff">3. * / // % →</text>
+<rect x="460" y="10" width="140" height="48" rx="10" fill="#ffcf33"/><text x="530" y="40" fill="#14213d">4. + − →</text></g>
+</svg>
+<p>Стрілка означає, що однакові за пріоритетом дії виконуються зліва направо.</p>
+<div class="lab">
+<h3>Покрокове обчислення</h3>
+<div class="row"><select id="ow"><option value="0">2 + 3 * (4 - 1) ** 2</option><option value="1">20 - 12 / 4 * 2</option></select><button id="on">Наступний крок</button><button class="alt" id="or">Спочатку</button></div>
+<div class="out" id="oo" style="font-size:1.05rem"></div>
+</div>
+</section>
+
+<section id="funcs">
+<h2>Математичні функції abs і round</h2>
+<p><code>abs(a)</code> повертає модуль числа, <code>round(x)</code> округлює до цілого, а <code>round(x, k)</code> — до <code>k</code> знаків після крапки. Підключати модуль для них не потрібно.</p>
+<pre class="code">b = abs(-10)         <span class="c">#10</span>
+res = round(5.4)     <span class="c">#5</span>
+res = round(5.6789, 2) <span class="c">#5.68</span></pre>
+<div class="lab">
+<div class="row"><input class="sm" id="fx" value="-5.6789"><span>знаків:</span><input class="sm" id="fk" value="2"><button id="fb">Обчислити</button></div>
+<div class="out" id="fo"></div>
+</div>
+</section>
+
+<section id="modules">
+<h2>Модулі в Python</h2>
+<div class="two">
+<div>
+<p><b>Модуль</b> — це файл з Python-кодом: змінними, функціями тощо. Модулі допомагають організувати код і користуватися готовими інструментами.</p>
+<p>Модуль підключають на самому початку програми командою <code>import</code>. У 7 класі ми зустрічаємо три модулі: <code>math</code>, <code>random</code>, <code>turtle</code>.</p>
+</div>
+<svg viewBox="0 0 300 180" role="img" aria-label="Програма підключає три модулі-ящики">
+<rect x="95" y="10" width="110" height="40" rx="8" fill="#2b59ff"/><text x="150" y="35" text-anchor="middle" fill="#fff" font-family="monospace" font-size="13">programa.py</text>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#14213d">
+<path d="M130 50 L50 105" stroke="#ffcf33" stroke-width="3" stroke-dasharray="6 5"><animate attributeName="stroke-dashoffset" values="22;0" dur="1.2s" repeatCount="indefinite"/></path>
+<path d="M150 50 V105" stroke="#ffcf33" stroke-width="3" stroke-dasharray="6 5"><animate attributeName="stroke-dashoffset" values="22;0" dur="1.2s" repeatCount="indefinite"/></path>
+<path d="M170 50 L250 105" stroke="#ffcf33" stroke-width="3" stroke-dasharray="6 5"><animate attributeName="stroke-dashoffset" values="22;0" dur="1.2s" repeatCount="indefinite"/></path>
+<rect x="5" y="105" width="90" height="60" rx="8" fill="#7ee0a8"/><text x="50" y="130">math</text><text x="50" y="150" font-size="15">π √ n!</text>
+<rect x="105" y="105" width="90" height="60" rx="8" fill="#ffcf33"/><text x="150" y="130">random</text><text x="150" y="150" font-size="15">🎲 ?</text>
+<rect x="205" y="105" width="90" height="60" rx="8" fill="#ff8fa3"/><text x="250" y="130">turtle</text><text x="250" y="150" font-size="15">🐢</text></g>
+</svg>
+</div>
+<pre class="code"><span class="k">import</span> math          <span class="c"># уся бібліотека: math.pow(2, 3)</span>
+<span class="k">from</span> math <span class="k">import</span> pow  <span class="c"># одна функція: pow(2, 3)</span>
+<span class="k">from</span> math <span class="k">import</span> *    <span class="c"># всі функції без назви модуля</span></pre>
+</section>
+
+<section id="math">
+<h2>Модуль Math</h2>
+<p>Бібліотека з математичними функціями для роботи з числами.</p>
+<table><tr><th>Функція</th><th>Опис</th></tr>
+<tr><td>pi</td><td>число π</td></tr><tr><td>pow(a, b)</td><td>піднесення a до степеня b</td></tr><tr><td>fabs(a)</td><td>модуль числа a</td></tr><tr><td>sqrt(a)</td><td>корінь із числа a</td></tr><tr><td>factorial(a)</td><td>факторіал: 4! = 1*2*3*4 = 24</td></tr><tr><td>ceil(a)</td><td>округлення вгору</td></tr><tr><td>round(a, k)</td><td>округлення до k знаків</td></tr></table>
+<div class="lab">
+<h3>Спробуй функцію</h3>
+<div class="row"><select id="mf"><option>pi</option><option>pow</option><option>fabs</option><option selected>sqrt</option><option>factorial</option><option>ceil</option></select><input class="sm" id="ma" value="16"><input class="sm" id="mb2" value="3" aria-label="b (для pow)"><button id="mg">Виконати</button></div>
+<div class="out" id="mo"></div>
+</div>
+</section>
+
+<section id="random">
+<h2>Модуль Random</h2>
+<div class="two">
+<div>
+<p>Випадкові числа потрібні в іграх, симуляціях і для тестових даних.</p>
+<table><tr><th>Функція</th><th>Опис</th></tr><tr><td>random()</td><td>число від 0 до 1</td></tr><tr><td>randint(a, b)</td><td>ціле від a до b включно</td></tr><tr><td>randrange(a, b, x)</td><td>від a (включно) до b (не включно) з кроком x</td></tr></table>
+</div>
+<div style="text-align:center">
+<svg class="dice" id="dice" viewBox="0 0 90 90" aria-hidden="true"><rect x="5" y="5" width="80" height="80" rx="16" fill="#fff" stroke="#14213d" stroke-width="4"/><g id="dots" fill="#14213d"></g></svg>
+<div class="row" style="justify-content:center"><button id="r1">random()</button><button id="r2">randint(10, 99)</button><button id="r3">randrange(-50, -30, 5)</button></div>
+</div>
+</div>
+<div class="out" id="rr">Натисни кнопку, щоб кинути кубик випадковості.</div>
+<pre class="code"><span class="k">import</span> random
+b = random.randint(10, 99)        <span class="c"># двоцифрове число</span>
+c = random.randrange(-50, -30, 5) <span class="c"># -50, -45, -40 або -35</span></pre>
+</section>
+
+<section id="practice">
+<h2>Застосування: міні-програми</h2>
+<p>Ось задачі з практичної роботи. Дивись код і запускай його з власними числами.</p>
+<div class="lab">
+<div class="tabs" id="pt"></div>
+<pre class="code" id="pc"></pre>
+<div class="row" id="pf"></div>
+<button id="pg">Запустити</button>
+<div class="out" id="po"></div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>Перевір себе</h2>
+<p>10 запитань. Обери відповідь — одразу побачиш, чи вона правильна.</p>
+<div class="prog"><div id="qp"></div></div>
+<div id="qs"></div>
+<div class="score" id="qr" role="status"></div>
+</section>
+
+<footer>Python · Тема 18 · Основні команди мови програмування. Робота зі змінними</footer>
+
+<script>
+const $=i=>document.getElementById(i);
+const fmt=(x,f)=>Number.isInteger(x)&&f?x.toFixed(1):String(x);
+const pyround=(x,k=0)=>{const m=10**k,y=x*m;let r=Math.round(y);if(Math.abs(Math.abs(y%1)-.5)<1e-9)r=2*Math.round(y/2);return r/m};
+
+/* hero typing */
+(async()=>{
+const L=[">>> name = input('Введіть своє ім\\'я: ')\n","Введіть своє ім'я: Inna\n",">>> print('Привіт, ' + name + '!')\n","Привіт, Inna!\n"];
+const el=$('hero');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=L.join('');return}
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+for(;;){el.textContent='';for(let i=0;i<L.length;i++){
+for(const ch of L[i]){el.textContent+=ch;await sl(i%2?70:35)}
+await sl(500)}
+await sl(2500)}
+})();
+
+/* types lab */
+$('tb').onclick=()=>{const v=$('tv').value,t=$('tt').value,o=$('to');let r;
+if(t==='str')r=`'${v}'`;
+else if(t==='int')r=/^\s*-?\d+\s*$/.test(v)?String(parseInt(v)):null;
+else r=/^\s*-?\d+(\.\d+)?\s*$/.test(v)?fmt(parseFloat(v),1):null;
+o.innerHTML=r===null?`<span class="err">ValueError: неможливо перетворити '${v.replace(/</g,'&lt;')}' на ${t}</span>`+(v.includes(',')?'\nПідказка: використовуй крапку замість коми.':''):`${t}(input()) → <b>${r}</b>\nтип: <b>&lt;class '${t}'&gt;</b>`};
+$('tb').click();
+
+/* map */
+$('mb').onclick=()=>{const v=$('mv').value,p=$('mp'),w=v.trim().split(/\s+/).filter(Boolean);let d=0,h='';
+const add=(t,c)=>h+=`<span class="${c}" style="animation-delay:${(d++)*.35}s">${t}</span>`;
+add(`input() → '${v}'`,'chip');add('→ split()','arr');add('['+w.map(x=>`'${x}'`).join(', ')+']','chip');add('→ map(int)','arr');
+w.forEach(x=>add(/^-?\d+$/.test(x)?`a${w.indexOf(x)+1} = ${parseInt(x)}`:`<span class="err">ValueError: '${x}'</span>`,'chip'));p.innerHTML=h};
+$('mb').click();
+
+/* calc */
+$('cg').onclick=()=>{const as=$('ca').value.trim(),bs=$('cb').value.trim(),op=$('co').value,o=$('cr');
+if(isNaN(as)||isNaN(bs)||!as||!bs){o.innerHTML='<span class="err">Введи числа (дробові — через крапку)</span>';return}
+const a=+as,b=+bs,f=/\./.test(as+bs)||op==='/';let r;
+if((op==='/'||op==='//'||op==='%')&&b===0){o.innerHTML='<span class="err">ZeroDivisionError: ділення на нуль</span>';return}
+switch(op){case'+':r=a+b;break;case'-':r=a-b;break;case'*':r=a*b;break;case'/':r=a/b;break;case'//':r=Math.floor(a/b);break;case'%':r=a-b*Math.floor(a/b);break;default:r=a**b}
+o.innerHTML=`${as} ${op} ${bs} = <b>${fmt(r,f)}</b>`};
+$('cg').click();
+
+/* shortcuts */
+let X=10;const sops={'+=':x=>x+3,'-=':x=>x-3,'*=':x=>x*3,'/=':x=>x/3,'//=':x=>Math.floor(x/3),'%=':x=>x%3,'**=':x=>x**3};
+$('so').innerHTML='x = <b>10</b>';
+Object.keys(sops).forEach(k=>{const b=document.createElement('button');b.textContent='x '+k+' 3';b.onclick=()=>{const old=X;X=sops[k](X);if(!isFinite(X)||Math.abs(X)>1e12)X=10;$('so').innerHTML=`x ${k} 3   →   ${old} ${k.slice(0,-1)} 3 = <b>${Number.isInteger(X)?X:+X.toFixed(4)}</b>`};$('sh').appendChild(b)});
+const rb=document.createElement('button');rb.className='alt';rb.textContent='x = 10';rb.onclick=()=>{X=10;$('so').innerHTML='x = <b>10</b>'};$('sh').appendChild(rb);
+
+/* order */
+const OW=[["2 + 3 * (4 - 1) ** 2","2 + 3 * <mark>3</mark> ** 2","2 + 3 * <mark>9</mark>","2 + <mark>27</mark>","<mark>29</mark>",["спочатку дужки: 4 - 1 = 3","потім степінь: 3 ** 2 = 9","потім множення: 3 * 9 = 27","нарешті додавання: 2 + 27 = 29"]],
+["20 - 12 / 4 * 2","20 - <mark>3.0</mark> * 2","20 - <mark>6.0</mark>","<mark>14.0</mark>",null,["ділення й множення — зліва направо: 12 / 4 = 3.0","3.0 * 2 = 6.0","віднімання: 20 - 6.0 = 14.0"]]];
+let os=0;const orender=()=>{const w=OW[+$('ow').value];const lines=w.slice(0,4).filter(x=>x!==null),hints=w[5];
+const arr=[w[0],...w.slice(1,4).filter(x=>x!==null)];let html=arr.slice(0,os+1).map((x,i)=>x+(i?`   <span style="color:#8a9bc0">← ${hints[i-1]}</span>`:'')).join('\n');$('oo').innerHTML=html;$('on').disabled=os>=arr.length-1};
+$('on').onclick=()=>{os++;orender()};$('or').onclick=()=>{os=0;orender()};$('ow').onchange=$('or').onclick;orender();
+
+/* abs/round */
+$('fb').onclick=()=>{const x=parseFloat($('fx').value),k=parseInt($('fk').value)||0;$('fo').innerHTML=isNaN(x)?'<span class="err">Введи число</span>':`abs(${x}) = <b>${fmt(Math.abs(x),/\./.test($('fx').value))}</b>\nround(${x}) = <b>${pyround(x)}</b>\nround(${x}, ${k}) = <b>${pyround(x,k)}</b>`};$('fb').click();
+
+/* math */
+const fact=n=>n<=1?1:n*fact(n-1);
+$('mg').onclick=()=>{const f=$('mf').value,a=parseFloat($('ma').value),b=parseFloat($('mb2').value),o=$('mo');let r,c;
+if(f==='pi'){o.innerHTML='math.pi = <b>3.141592653589793</b>';return}
+if(isNaN(a)){o.innerHTML='<span class="err">Введи число a</span>';return}
+if(f==='pow'){if(isNaN(b)){o.innerHTML='<span class="err">Введи число b</span>';return}r=fmt(a**b,1);c=`math.pow(${a}, ${b})`}
+else if(f==='fabs'){r=fmt(Math.abs(a),1);c=`math.fabs(${a})`}
+else if(f==='sqrt'){if(a<0){o.innerHTML='<span class="err">ValueError: math domain error</span>';return}r=fmt(Math.sqrt(a),1);c=`math.sqrt(${a})`}
+else if(f==='factorial'){if(!Number.isInteger(a)||a<0||a>20){o.innerHTML='<span class="err">Потрібне ціле число від 0 до 20</span>';return}r=fact(a);c=`math.factorial(${a})`}
+else{r=Math.ceil(a);c=`math.ceil(${a})`}
+o.innerHTML=`${c} = <b>${r}</b>`};$('mg').click();
+
+/* random */
+const PIPS={1:[[45,45]],2:[[25,25],[65,65]],3:[[25,25],[45,45],[65,65]],4:[[25,25],[65,25],[25,65],[65,65]],5:[[25,25],[65,25],[45,45],[25,65],[65,65]],6:[[25,22],[65,22],[25,45],[65,45],[25,68],[65,68]]};
+const setDice=n=>$('dots').innerHTML=PIPS[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join('');setDice(5);
+const hist=[];const roll=(label,v)=>{const d=$('dice');d.classList.add('roll');setTimeout(()=>d.classList.remove('roll'),600);setDice(1+Math.floor(Math.random()*6));
+hist.unshift(`${label} = ${v}`);if(hist.length>5)hist.pop();$('rr').innerHTML=hist.map((h,i)=>i?h:`<b>${h}</b>`).join('\n')};
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+$('r1').onclick=()=>roll('random()',Math.random());$('r2').onclick=()=>roll('randint(10, 99)',ri(10,99));$('r3').onclick=()=>roll('randrange(-50, -30, 5)',-50+5*ri(0,3));
+
+/* practice */
+const T=[
+{n:'Сума цифр',code:`n = int(input('Введіть трицифрове число: '))
+a = n // 100
+b = (n // 10) % 10
+c = n % 10
+print(a, b, c, sep=',')
+print('Сума цифр: ', a + b + c)`,f:[['n',345]],run:v=>{const n=Math.trunc(v.n);if(n<100||n>999)return'<span class="err">Потрібне трицифрове число</span>';const a=Math.floor(n/100),b=Math.floor(n/10)%10,c=n%10;return`${a},${b},${c}\nСума цифр: <b>${a+b+c}</b>`}},
+{n:'Комп\'ютерні миші',code:`p = int(input('Гроші, грн: '))
+n = int(input('Ціна миші, грн: '))
+print('Куплено:', p // n)
+print('Залишок:', p % n)`,f:[['p',5000],['n',380]],run:v=>v.n<=0?'<span class="err">Ціна має бути більшою за 0</span>':`Куплено: <b>${Math.floor(v.p/v.n)}</b>\nЗалишок: <b>${v.p%v.n}</b> грн`},
+{n:'Площа круга',code:`import math
+r = float(input('Радіус: '))
+s = math.pi * r ** 2
+print('Площа:', round(s, 2))`,f:[['r',5]],run:v=>`Площа: <b>${pyround(Math.PI*v.r**2,2)}</b>`},
+{n:'Хлопці та дівчата',code:`import random
+m = random.randint(5, 15)
+n = random.randint(5, 15)
+k = m + n
+print('Учнів:', k)
+print('Хлопців:', round(m / k * 100, 1), '%')
+print('Дівчат:', round(n / k * 100, 1), '%')`,f:[],run:()=>{const m=ri(5,15),n=ri(5,15),k=m+n;return`хлопців m = ${m}, дівчат n = ${n}\nУчнів: <b>${k}</b>\nХлопців: <b>${pyround(m/k*100,1)}</b> %\nДівчат: <b>${pyround(n/k*100,1)}</b> %`}}];
+let ti=0;
+const pshow=()=>{const t=T[ti];$('pt').innerHTML='';T.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x.n;b.className=i===ti?'on':'';b.onclick=()=>{ti=i;pshow()};$('pt').appendChild(b)});
+$('pc').textContent=t.code;$('pf').innerHTML=t.f.map(([k,d])=>`<label>${k} = <input class="sm" data-k="${k}" value="${d}"></label>`).join('');$('po').innerHTML='';$('pg').click()};
+$('pg').onclick=()=>{const v={};let bad=false;document.querySelectorAll('#pf input').forEach(i=>{v[i.dataset.k]=parseFloat(i.value);if(isNaN(v[i.dataset.k]))bad=true});
+$('po').innerHTML=bad?'<span class="err">Введи числа</span>':T[ti].run(v)};
+pshow();
+
+/* quiz */
+const Q=[
+["Який тип даних повертає функція input()?",["int","float","str","bool"],2,"input() завжди повертає рядок. Для числа використовуй int() або float()."],
+["Як правильно записати десятковий дріб, який вводить користувач?",["4,5","4.5","4;5","4 5"],1,"У Python десяткова частина відокремлюється крапкою."],
+["Що виконує метод split() у рядку '5 7'.split()?",["Додає числа","Ділить число навпіл","Розділяє рядок на слова за пробілами","Видаляє пробіли й склеює"],2,"Результат — список рядків ['5', '7']. Потім map(int, ...) перетворює їх на числа."],
+["Чому дорівнює 7 // 4?",["1.75","1","3","2"],1,"// повертає цілу частину від ділення, дробову відкидає."],
+["Чому дорівнює 7 % 4?",["1","3","1.75","0"],1,"7 = 4 · 1 + 3, тож залишок 3."],
+["Яка дія виконується першою у виразі 2 + 3 * 4 ** 2?",["2 + 3","3 * 4","4 ** 2","зліва направо, перша 2 + 3"],2,"Спочатку дужки, потім степінь, потім * і /, нарешті + і -."],
+["Як скорочено записати x = x * 3?",["x =* 3","x *= 3","x * 3 =","x =x3"],1,"Операція записується перед =, без пропуску: x *= 3."],
+["Як підключити модуль math, щоб викликати math.sqrt(16)?",["include math","using math","import math","math import"],2,"Модуль підключають на початку програми командою import."],
+["Яке число НЕ може випасти в random.randrange(-50, -30, 5)?",["-50","-45","-35","-30"],3,"Права межа b не включається. Можливі: -50, -45, -40, -35."],
+["Що виведе print(round(5.6789, 2))?",["5.6","5.68","5.7","6"],1,"round(x, k) округлює до k знаків після крапки."]];
+let ans=0,sc=0;
+const qs=$('qs');
+const qinit=()=>{ans=0;sc=0;$('qp').style.width='0';$('qr').style.display='none';
+qs.innerHTML='';Q.forEach((q,qi)=>{const d=document.createElement('div');d.className='q';d.innerHTML=`<p>${qi+1}. ${q[0]}</p>`;
+const e=document.createElement('div');e.className='exp';
+q[1].forEach((o,oi)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+b.onclick=()=>{const bs=d.querySelectorAll('.opt');bs.forEach(x=>x.disabled=true);bs[q[2]].classList.add('ok');
+if(oi===q[2])sc++;else b.classList.add('bad');
+e.textContent=(oi===q[2]?'Правильно! ':'Не зовсім. ')+q[3];e.style.display='block';ans++;$('qp').style.width=ans/Q.length*100+'%';
+if(ans===Q.length){const r=$('qr');r.style.display='block';r.innerHTML=`Результат: ${sc} з ${Q.length}<br><small style="font-family:Nunito;font-size:1rem">${sc>=9?'Блискуче! Ти справжній програміст.':sc>=6?'Добре! Повтори розділи, де були помилки.':'Варто ще раз пройти теорію й поекспериментувати в лабораторіях.'}</small><br><br><button id="qa">Пройти знову</button>`;
+$('qa').onclick=()=>{qinit();qs.scrollIntoView()};r.scrollIntoView({behavior:'smooth',block:'center'})}};
+d.appendChild(b)});d.appendChild(e);qs.appendChild(d)})};
+qinit();
+</script>
+</body>
+</html>
